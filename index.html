@@ -80,6 +80,7 @@ a.btn:hover{background:#00479a}
 <button class="subtab" onclick="sub(1,this)">André</button>
 <button class="subtab" onclick="sub(2,this)">Camila</button>
 <button class="subtab" onclick="sub(3,this)">Mônica</button>
+<button class="subtab" onclick="sub(4,this)">Melyssa</button>
 </div>
 
 <div class="aluna" id="a0">
@@ -130,6 +131,18 @@ Antes de criar, me diz o plano em 5 linhas e espera eu responder ok.</pre>
 <button class="copy" onclick="copia(3,this)">Copiar</button>
 </div>
 
+<div class="aluna" id="a4" style="display:none">
+<p class="who">Melyssa</p>
+<p class="what">Trabalha com mulheres empreendedoras, fala de gestão e liderança; quer ir pro digital.</p>
+<pre class="promptbox" id="p4">Quero criar uma página da minha mentoria pra mulheres empreendedoras.
+É pra mulher que toca o próprio negócio sozinha, que é marketing, vendas e operação ao mesmo tempo, e quer parar de se perder no meio de tanta coisa.
+Precisa ter: quem eu sou e por que eu falo de gestão e liderança (minha história tocando salão e ótica), como eu ajudo (o que a mentoria entrega), pra quem é, e um jeito simples da pessoa me chamar no WhatsApp.
+O clima é rosa quente com neutros creme, feminino e acolhedor, com autoridade de quem anda com mulher empreendedora de verdade.
+Usa a frontend-design e a acabamento-de-site.
+Antes de criar, me diz o plano em 5 linhas e espera eu responder ok.</pre>
+<button class="copy" onclick="copia(4,this)">Copiar</button>
+</div>
+
 <p class="aviso">Cole dentro do Claude Code, na aba <b>Code</b>, depois de arrastar o guia e seguir o passo a passo até a hora de criar sua página.</p>
 </div>
 </div>
@@ -147,7 +160,7 @@ function mostra(i,btn){
 function sub(i,btn){
   document.querySelectorAll('.subtab').forEach(t=>t.classList.remove('on'));
   btn.classList.add('on');
-  for(var k=0;k<4;k++){
+  for(var k=0;k<5;k++){
     document.getElementById('a'+k).style.display = (k===i?'block':'none');
   }
 }
