@@ -9,18 +9,32 @@
 :root{--bg:#F4F6F9;--card:#fff;--txt:#1d2433;--sub:#5b6477;--azul:#0057B8;--lar:#FF6B2B;--rosa:#FF3E8A;--linha:#e3e7ee}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 64px}
 .selo{font:700 12px Doto,monospace;color:var(--lar);letter-spacing:.08em;margin-bottom:10px}
-h1{font-family:"Chakra Petch",sans-serif;font-size:36px;line-height:1.12;margin:0}
+h1{font-family:"Chakra Petch",sans-serif;font-size:34px;line-height:1.12;margin:0}
 .traco{height:4px;width:96px;border-radius:4px;margin:14px 0 4px;background:linear-gradient(90deg,var(--azul) 33%,var(--lar) 33% 66%,var(--rosa) 66%)}
-.sub{color:var(--sub);margin:8px 0 22px}
-.card{background:var(--card);border-radius:14px;box-shadow:0 6px 24px rgba(0,40,100,.08);padding:26px 26px;margin:18px 0}
+.sub{color:var(--sub);margin:8px 0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{flex:0 0 auto;border:none;background:var(--card);color:var(--sub);font:600 14px Inter,sans-serif;padding:12px 18px;border-radius:10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,40,100,.06);white-space:nowrap}
+.tab .n{font:700 11px Doto,monospace;color:var(--lar);margin-right:6px}
+.tab.on{background:var(--azul);color:#fff}
+.tab.on .n{color:#cfe0ff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border-radius:14px;box-shadow:0 6px 24px rgba(0,40,100,.08);padding:22px 24px;margin:16px 0;position:relative}
 h2{font-family:"Chakra Petch",sans-serif;font-size:22px;margin:0 0 4px}
 .card .t{height:3px;width:64px;border-radius:3px;margin:8px 0 14px;background:linear-gradient(90deg,var(--azul) 33%,var(--lar) 33% 66%,var(--rosa) 66%)}
-a.btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:18px 32px;border-radius:12px;font-size:18px}
+a.btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:16px 28px;border-radius:12px;font-size:17px}
 a.btn:hover{background:#00479a}
-ol{margin:6px 0 0;padding-left:22px}li{margin:10px 0}
-code{background:var(--bg);border:1px solid var(--linha);border-radius:6px;padding:2px 8px;font-family:Doto,ui-monospace,monospace;font-size:15px;color:var(--azul)}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.subtab{border:1.5px solid var(--linha);background:var(--card);color:var(--sub);font:600 14px Inter,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.subtab.on{border-color:var(--azul);background:var(--azul);color:#fff}
+.who{font-family:"Chakra Petch",sans-serif;font-size:18px;color:var(--txt);margin:2px 0 2px}
+.what{color:var(--sub);font-size:14px;margin:0 0 12px}
+.promptbox{background:#0d1220;color:#eaf0ff;border-radius:10px;padding:18px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;margin:4px 0 10px}
+.copy{background:var(--lar);color:#fff;border:none;font:700 14px Inter,sans-serif;padding:11px 22px;border-radius:10px;cursor:pointer}
+.copy:hover{background:#e55a1f}
+.copy.ok{background:#1aa06b}
+.aviso{color:var(--sub);font-size:14px;margin:10px 0 0}
 .rod{color:var(--sub);font-size:13px;margin-top:40px;text-align:center}
 </style>
 </head>
@@ -29,8 +43,15 @@ code{background:var(--bg);border:1px solid var(--linha);border-radius:6px;paddin
 <div class="selo">AGENTES NA PRÁTICA · ENCONTRO 03</div>
 <h1>Monte seu segundo cérebro</h1>
 <div class="traco"></div>
-<p class="sub">Baixe o guia e arraste dentro do Claude Code. Ele conduz você em 9 passos até o seu cérebro estar no ar.</p>
+<p class="sub">O guia pra montar seu cérebro e o prompt pra fazer a sua primeira página, numa aba só.</p>
 
+<div class="tabs">
+<button class="tab on" onclick="mostra(0,this)"><span class="n">1</span>Baixar o guia</button>
+<button class="tab" onclick="mostra(1,this)"><span class="n">2</span>Prompt da sua página</button>
+</div>
+
+<!-- 0 · Baixar o guia -->
+<div class="panel on">
 <div class="card">
 <h2>1. Baixar o guia</h2><div class="t"></div>
 <p class="sub">É um arquivo de texto com a receita que o Claude segue com você.</p>
@@ -46,7 +67,98 @@ code{background:var(--bg);border:1px solid var(--linha);border-radius:6px;paddin
 <h2>3. Arrastar o arquivo na conversa</h2><div class="t"></div>
 <p class="sub">Arraste o arquivo que você baixou pra dentro da janela de conversa e dê enter. Ele começa a conduzir sozinho. Você vai seguindo e dando ok a cada passo.</p>
 </div>
+</div>
+
+<!-- 1 · Prompt da sua página -->
+<div class="panel">
+<div class="card">
+<h2>Encontre seu nome e copie o seu prompt</h2><div class="t"></div>
+<p class="sub">A sugestão de clima é um ponto de partida. Se preferir outras cores ou outra vibe, troca essa linha antes de colar.</p>
+
+<div class="subtabs">
+<button class="subtab on" onclick="sub(0,this)">Angela</button>
+<button class="subtab" onclick="sub(1,this)">André</button>
+<button class="subtab" onclick="sub(2,this)">Camila</button>
+<button class="subtab" onclick="sub(3,this)">Mônica</button>
+</div>
+
+<div class="aluna" id="a0">
+<p class="who">Angela</p>
+<p class="what">Loja de roupa com modelagem própria, pro bairro e online.</p>
+<pre class="promptbox" id="p0">Quero criar uma página da minha loja de roupas.
+É pra clientes do meu bairro que ainda não me conhecem online e pra quem quer uma peça com modelagem feita sob medida.
+Precisa ter: quem eu sou e minha história com roupa e modelagem, as peças que eu faço, e um jeito simples da pessoa me chamar no WhatsApp.
+O clima é tons terrosos quentes (areia, terracota, um toque de ferrugem), acolhedor e com cara de feito à mão.
+Usa a frontend-design e a acabamento-de-site.
+Antes de criar, me diz o plano em 5 linhas e espera eu responder ok.</pre>
+<button class="copy" onclick="copia(0,this)">Copiar</button>
+</div>
+
+<div class="aluna" id="a1" style="display:none">
+<p class="who">André</p>
+<p class="what">Consultoria ambiental, biólogo e geólogo em trabalho de campo.</p>
+<pre class="promptbox" id="p1">Quero criar uma página da minha consultoria ambiental.
+É pra empresas e órgãos que precisam de relatório ambiental ou de um biólogo/geólogo em trabalho de campo.
+Precisa ter: quem eu sou (biólogo e geólogo), o que é o meu trabalho de campo e de relatório, os tipos de serviço que eu entrego, e um jeito simples de me contatar.
+O clima é verdes de mata e tons de terra, com cara técnica mas viva, de quem trabalha no meio do mato.
+Usa a frontend-design e a acabamento-de-site.
+Antes de criar, me diz o plano em 5 linhas e espera eu responder ok.</pre>
+<button class="copy" onclick="copia(1,this)">Copiar</button>
+</div>
+
+<div class="aluna" id="a2" style="display:none">
+<p class="who">Camila</p>
+<p class="what">Desenvolve sites pra pequenos empreendedores.</p>
+<pre class="promptbox" id="p2">Quero criar uma página do meu serviço de desenvolver sites para pequenos empreendedores.
+É pra quem tem um negócio pequeno e ainda não está online, e precisa de uma presença simples pra começar a vender.
+Precisa ter: o que eu entrego (o tipo de site e pra quem serve), por que fazer comigo (venda + publicidade), exemplos do que dá pra fazer, e um jeito simples de me chamar no WhatsApp.
+O clima é azul-escuro com um pop de laranja ou amarelo, moderno e direto, de quem entende de venda.
+Usa a frontend-design e a acabamento-de-site.
+Antes de criar, me diz o plano em 5 linhas e espera eu responder ok.</pre>
+<button class="copy" onclick="copia(2,this)">Copiar</button>
+</div>
+
+<div class="aluna" id="a3" style="display:none">
+<p class="who">Mônica</p>
+<p class="what">Estúdio de design e branding pra marcas autorais e infoprodutores.</p>
+<pre class="promptbox" id="p3">Quero criar uma página do meu estúdio de design e branding.
+É pra fundadores de marcas autorais e infoprodutores que querem posicionar a marca pra se mostrar pro mundo.
+Precisa ter: quem eu sou e o que é branding e posicionamento no meu jeito, os serviços que eu ofereço (branding, consultoria, projetos de design), pra quem eu trabalho, e um jeito simples de me contatar.
+O clima é neutros refinados (off-white, grafite, areia) com um acento autoral, elegante e próximo ao mesmo tempo.
+Usa a frontend-design e a acabamento-de-site.
+Antes de criar, me diz o plano em 5 linhas e espera eu responder ok.</pre>
+<button class="copy" onclick="copia(3,this)">Copiar</button>
+</div>
+
+<p class="aviso">Cole dentro do Claude Code, na aba <b>Code</b>, depois de arrastar o guia e seguir o passo a passo até a hora de criar sua página.</p>
+</div>
+</div>
 
 <p class="rod">@moniquetecnologia · tecnologia na prática. resultados na vida.</p>
 </div>
+<script>
+function mostra(i,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.panel')[i].classList.add('on');
+  window.scrollTo(0,0);
+}
+function sub(i,btn){
+  document.querySelectorAll('.subtab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  for(var k=0;k<4;k++){
+    document.getElementById('a'+k).style.display = (k===i?'block':'none');
+  }
+}
+function copia(i,btn){
+  var txt = document.getElementById('p'+i).innerText;
+  navigator.clipboard.writeText(txt).then(function(){
+    var orig = btn.innerText;
+    btn.innerText = '✓ Copiado';
+    btn.classList.add('ok');
+    setTimeout(function(){ btn.innerText = orig; btn.classList.remove('ok'); }, 2000);
+  });
+}
+</script>
 </body></html>
